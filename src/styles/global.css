@@ -142,8 +142,6 @@ h1, h2, h3, p { margin: 0; }
 /* Entrées de hero */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes nudge { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
 .hero-anim > * { opacity: 0; animation: fadeUp .9s var(--ease) forwards; }
 .hero-anim > *:nth-child(1) { animation-delay: .15s; }
 .hero-anim > *:nth-child(2) { animation-delay: .3s; }
@@ -151,9 +149,6 @@ h1, h2, h3, p { margin: 0; }
 .hero-anim > *:nth-child(4) { animation-delay: .6s; }
 .hero-zoom { animation: kenburns 2.6s var(--ease) both; }
 
-/* Sceau : l'anneau de texte tourne lentement */
-.seal .seal-ring { transform-origin: 100px 100px; animation: spin 40s linear infinite; }
-.seal:hover .seal-ring { animation-duration: 8s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

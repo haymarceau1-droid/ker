@@ -1,14 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Seal from '../components/Seal.astro';
-import Ornament from '../components/Ornament.astro';
 ---
 <Base title="Nuestra historia · Ker Crêperie" description="Marceau llegó de Francia, Ana es regiomontana: Ker es su crêperie francesa con alma regia, junto al Parque Fundidora.">
   <section class="hero on-dark">
     <img src="/images/interior.jpg" alt="" class="hero-bg hero-zoom" />
     <div class="hero-overlay"></div>
     <div class="hero-text center stack hero-anim" style="--gap:24px">
-      <p class="eyebrow">Nuestra historia</p>
       <h1 class="title t-xl">De Francia<br />a Nuevo León</h1>
     </div>
   </section>
@@ -36,24 +34,17 @@ import Ornament from '../components/Ornament.astro';
   <section class="split bg-blush">
     <img src="/images/marca/apron.jpg" alt="Mesero de Ker con delantal bordado y una galette" loading="lazy" />
     <div class="split-text stack" style="--gap:36px">
-      <div class="stack" style="--gap:16px">
-        <p class="eyebrow">Lo que nos importa</p>
-        <h2 class="title t-l">Hecho en casa,<br />cada día</h2>
-      </div>
-      <div>
-        {[
-          ['Producto regio', 'Huevo de rancho, quesos del norte, cajeta y nuez de la región.'],
-          ['Receta francesa', 'Masa de sarraceno, mantequilla salada y caramelo casero, como en Francia.'],
-          ['Para todos', 'Galettes sin gluten, menú infantil y precios claros.'],
-        ].map(([k, v]) => (
-          <div class="value"><h3 class="caps">{k}</h3><p class="muted">{v}</p></div>
-        ))}
-      </div>
+      <h2 class="title t-l">Las reglas<br />de la casa</h2>
+      <ol class="rules">
+        <li>La masa se hace la víspera y reposa toda la noche.</li>
+        <li>Nada se recalienta: cada crepa sale de la plancha para tu mesa.</li>
+        <li>El caramelo, el chocolate y la crema de glorias se hacen aquí.</li>
+        <li>Si un producto no llega bueno, ese plato sale de la carta del día.</li>
+      </ol>
     </div>
   </section>
 
   <section class="section bg-cream center cta">
-    <Ornament />
     <h2 class="title t-xl">Te esperamos<br />en la mesa</h2>
     <div class="btns" style="justify-content:center">
       <a href="/visitanos#reservar" class="btn btn-primary">Reservar mesa</a>
@@ -74,8 +65,9 @@ import Ornament from '../components/Ornament.astro';
   .split { display: grid; grid-template-columns: 1fr 1.25fr; min-height: 720px; }
   .split img { width: 100%; height: 100%; object-fit: cover; }
   .split-text { padding: 96px; align-self: center; }
-  .value { border-top: 1px solid rgba(74,11,19,.25); padding: 20px 0 8px; }
-  .value h3 { font-size: 13px; color: var(--burgundy); margin-bottom: 8px; }
+  .rules { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: r; }
+  .rules li { counter-increment: r; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid rgba(74,11,19,.25); font-size: 17px; line-height: 1.5; }
+  .rules li::before { content: counter(r); font-family: var(--font-script); font-size: 26px; line-height: 1; color: var(--wine); }
   .cta { display: flex; flex-direction: column; align-items: center; gap: 28px; }
   @media (max-width: 900px) {
     .hero { height: 480px; }

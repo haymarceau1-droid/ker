@@ -101,10 +101,10 @@ export const categories: Category[] = [
 ];
 
 export const favoritos = [
-  { name: 'La Complète', price: 145, desc: 'Jamón, emmental y huevo estrellado sobre galette de sarraceno.', img: p('complete'), tag: 'Galette clásica' },
-  { name: 'La Regia', price: 159, desc: 'Machacado con huevo, pico de gallo y queso asadero.', img: p('regia'), tag: 'Favorita de Ana', highlight: true },
-  { name: 'Caramel beurre salé', price: 105, desc: 'Caramelo casero de mantequilla salada, la crepa más pedida.', img: p('caramel'), tag: 'Crepa dulce' },
-  { name: 'La Normande', price: 139, desc: 'Manzana caramelizada, caramelo salado y helado de vainilla.', img: p('normande'), tag: 'Crepa dulce' },
+  { name: 'La Complète', price: 145, desc: 'Jamón, emmental y huevo estrellado sobre galette de sarraceno.', img: p('complete'), href: '/carta#galettes-clasicas' },
+  { name: 'La Regia', price: 159, desc: 'Machacado con huevo, pico de gallo y queso asadero.', img: p('regia'), tag: 'La favorita de Ana', href: '/carta#galettes-nortenas' },
+  { name: 'Caramel beurre salé', price: 105, desc: 'Caramelo casero de mantequilla salada. La más pedida después de las 18:00.', img: p('caramel'), href: '/carta#crepas-dulces' },
+  { name: 'La Normande', price: 139, desc: 'Manzana caramelizada, caramelo salado y helado de vainilla.', img: p('normande'), href: '/carta#crepas-dulces' },
 ];
 
 export const info = {

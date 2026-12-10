@@ -1,54 +1,34 @@
 ---
 import { money } from '../data/menu';
-interface Props { name: string; price: number; desc: string; img: string; tag?: string; highlight?: boolean; }
-const { name, price, desc, img, tag, highlight } = Astro.props;
+interface Props { name: string; price: number; desc: string; img: string; tag?: string; href?: string; }
+const { name, price, desc, img, tag, href = '/carta' } = Astro.props;
 ---
-<article class="card">
+<a class="card" href={href}>
   <div class="media">
     <img src={img} alt={name} loading="lazy" decoding="async" />
-    {tag && <span class:list={['tag', { highlight }]}>{tag}</span>}
+    {tag && <span class="tag">{tag}</span>}
   </div>
   <div class="info">
     <h3 class="name">{name}</h3>
     <p class="desc">{desc}</p>
-    <div class="foot">
-      <span class="price">{money(price)}</span>
-      <a href="/carta" class="more">Ver en la carta →</a>
-    </div>
+    <span class="price">{money(price)}</span>
   </div>
-</article>
+</a>
 
 <style>
-  .card { background: var(--cream); display: flex; flex-direction: column; position: relative; }
+  .card { background: var(--cream); display: flex; flex-direction: column; position: relative; text-decoration: none; color: inherit; }
   .card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--burgundy); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
   .card:hover::after { transform: scaleX(1); }
-  .media img { filter: saturate(.95); }
-  .card:hover .media img { filter: saturate(1.08); }
-  .more { display: inline-block; transition: transform .3s var(--ease); }
-  .card:hover .more { transform: translateX(4px); }
   .media { position: relative; aspect-ratio: 1; background: var(--blush); overflow: hidden; }
-  .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), filter .5s; }
-  .card:hover .media img { transform: scale(1.06); }
-  .more::after { content: ''; display: block; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
-  .card:hover .more::after { transform: scaleX(1); }
-  .tag { transition: transform .4s var(--ease); }
-  .card:hover .tag { transform: translateY(-2px) rotate(-3deg); }
+  .media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.95); transition: transform .8s var(--ease), filter .5s; }
+  .card:hover .media img { transform: scale(1.06); filter: saturate(1.08); }
   .tag {
     position: absolute; top: 16px; left: 16px; padding: 7px 12px; border-radius: 999px;
-    background: var(--cream); color: var(--burgundy);
+    background: var(--burgundy); color: var(--cream);
     font-family: var(--font-title); font-weight: 600; font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
   }
-  .tag.highlight { background: var(--burgundy); color: var(--cream); }
   .info { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .name { font-family: var(--font-title); font-weight: 600; font-size: 24px; letter-spacing: -.02em; color: var(--burgundy); }
   .desc { font-size: 15px; line-height: 1.55; opacity: .72; flex: 1; }
-  .foot {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 8px; padding-top: 16px; border-top: 1px solid rgba(74, 11, 19, .2);
-  }
-  .price { font-family: var(--font-title); font-weight: 600; font-size: 20px; color: var(--burgundy); }
-  .more {
-    font-family: var(--font-title); font-weight: 600; font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--wine); text-decoration: none;
-  }
+  .price { font-family: var(--font-title); font-weight: 600; font-size: 18px; color: var(--burgundy); margin-top: 6px; }
 </style>

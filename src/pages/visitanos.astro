@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ornament from '../components/Ornament.astro';
 import { info } from '../data/menu';
 const faq = [
   ['¿Tienen opciones sin gluten?', 'Sí: todas nuestras galettes son 100 % trigo sarraceno. Se preparan en la misma plancha que las crepas, así que puede haber trazas.'],
@@ -11,7 +10,6 @@ const faq = [
 ---
 <Base title="Visítanos y reserva · Ker Crêperie" description="Reserva tu mesa en Ker, crêperie francesa en la Col. Obrera de Monterrey, junto al Parque Fundidora.">
   <section class="hero on-dark center hero-anim">
-    <p class="eyebrow">Visítanos</p>
     <h1 class="title hero-title">Reserva tu mesa</h1>
     <p class="lead hero-lead">Treinta y cinco lugares y una terraza con sombra, a cinco minutos del Parque Fundidora. Reserva en línea o escríbenos por WhatsApp.</p>
   </section>
@@ -67,7 +65,6 @@ const faq = [
   <section class="section bg-cream">
     <div class="faq">
       <div class="center stack" style="--gap:16px; margin-bottom:40px">
-        <Ornament />
         <h2 class="title t-l">Preguntas frecuentes</h2>
       </div>
       {faq.map(([q, a]) => (

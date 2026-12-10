@@ -25,7 +25,7 @@ const { title, description = 'Ker, crêperie francesa en Monterrey: galettes de 
     <main><slot /></main>
     <Footer />
     <script>
-      const SEL = 'main .section .container > *, main .pillar, main .card, main .item, main .split-text > *, main .mdd > *, main .qa, main .value, main .visit-row, main .block, main .form, main .events > *, main .llevar-grid > *, main .cta > *, main .notes > *, main .quote > *, main .story > *, footer .cols > *';
+      const SEL = 'main h2.title, main .fav-grid, main .split-img, main .split > img, main .llevar-grid img, main .events img, main .band, main .quote blockquote';
       const setup = () => {
         // Libellés de boutons « qui roulent » au survol
         document.querySelectorAll<HTMLElement>('.btn:not([data-roll])').forEach((btn) => {
@@ -44,8 +44,6 @@ const { title, description = 'Ker, crêperie francesa en Monterrey: galettes de 
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         document.querySelectorAll<HTMLElement>(SEL).forEach((el) => {
           if (el.closest('.hero-anim')) return;
-          const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
-          el.style.setProperty('--i', String(Math.min(sibs.indexOf(el), 6)));
           el.classList.add('reveal');
           io.observe(el);
         });

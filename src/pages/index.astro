@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Seal from '../components/Seal.astro';
-import Ornament from '../components/Ornament.astro';
 import DishCard from '../components/DishCard.astro';
 import { favoritos, info } from '../data/menu';
 ---
@@ -11,37 +10,25 @@ import { favoritos, info } from '../data/menu';
     <img class="hero-bg hero-zoom" src="/images/hero-galette.jpg" alt="" fetchpriority="high" />
     <div class="hero-overlay"></div>
     <div class="hero-text stack hero-anim" style="--gap:32px">
-      <p class="eyebrow">Crêperie française · Monterrey</p>
+      <p class="eyebrow">Crêperie française · Col. Obrera</p>
       <h1 class="title t-xl">Una casa francesa<br />en Monterrey</h1>
-      <p class="lead hero-lead">Galettes de trigo sarraceno, crepas y sidra, hechas al momento sobre la plancha. A cinco minutos del Parque Fundidora.</p>
+      <p class="lead hero-lead">Galettes de trigo sarraceno, crepas y sidra, hechas cuando las pides. A cinco minutos a pie del Parque Fundidora.</p>
       <div class="btns">
         <a href="/carta" class="btn btn-light">Ver la carta</a>
         <a href="/visitanos#reservar" class="btn btn-outline-light">Reservar mesa</a>
       </div>
     </div>
     <div class="hero-seal hide-mobile"><Seal id="hero-seal" size={156} /></div>
-    <span class="scroll caps hide-mobile">Desliza</span>
   </section>
 
-  <!-- LO QUE HACEMOS -->
+  <!-- DOS MASAS -->
   <section class="section bg-cream">
-    <div class="container center stack" style="--gap:32px">
-      <Ornament />
-      <h2 class="caps intro-title">Galettes, crêpes &amp; sidra</h2>
-      <p class="lead intro-lead">Una receta francesa, preparada en Nuevo León. Masa reposada, mantequilla salada y producto regio.</p>
-    </div>
-    <div class="container pillars">
-      {[
-        ['01', 'Trigo sarraceno', 'Nuestras galettes son 100 % sarraceno: saladas, crujientes y sin gluten.'],
-        ['02', 'Al momento, frente a ti', 'Cada crepa se hace al momento, en nuestras planchas de hierro fundido.'],
-        ['03', 'Francia × Nuevo León', 'Clásicos franceses y galettes norteñas: machacado, arrachera, chile poblano.'],
-      ].map(([n, t, d]) => (
-        <div class="pillar">
-          <p class="title pillar-n">{n}</p>
-          <h3 class="caps pillar-t">{t}</h3>
-          <p class="muted">{d}</p>
-        </div>
-      ))}
+    <div class="container masas">
+      <h2 class="title t-m masas-title">Dos masas, una plancha. Nada se prepara antes de que lo pidas.</h2>
+      <div class="masas-text lead">
+        <p>La galette es salada y lleva solo trigo sarraceno: no tiene harina de trigo, así que es apta para quien no come gluten (con trazas, compartimos plancha). La crepa es de trigo, para lo dulce.</p>
+        <p>La masa de sarraceno reposa una noche entera. La mantequilla es salada, el caramelo y el chocolate se hacen aquí, y en las galettes norteñas entran el machacado, la arrachera y el chile poblano.</p>
+      </div>
     </div>
   </section>
 
@@ -49,21 +36,13 @@ import { favoritos, info } from '../data/menu';
   <section class="section bg-blush">
     <div class="container">
       <div class="fav-head">
-        <div class="stack" style="--gap:16px">
-          <p class="eyebrow">Lo más pedido</p>
-          <h2 class="title t-l">Nuestros favoritos</h2>
-          <p class="lead fav-lead">Los cuatro platos que más salen de la plancha: dos galettes, dos crepas. Si es tu primera vez, empieza por aquí.</p>
-        </div>
-        <a href="/carta" class="btn btn-secondary">Ver toda la carta</a>
+        <h2 class="title t-l">Para empezar</h2>
+        <p class="lead fav-lead">Si es tu primera vez: una galette y una crepa. Estas cuatro son las que más salen de la plancha.</p>
       </div>
       <div class="fav-grid">
         {favoritos.map((f) => <DishCard {...f} />)}
       </div>
-      <ul class="promises">
-        {['Galettes sin gluten', 'Hechas al momento', 'Ingredientes regios', 'Para llevar'].map((s) => (
-          <li><span class="script">K</span><span class="caps">{s}</span></li>
-        ))}
-      </ul>
+      <p class="fav-more"><a href="/carta">Ver la carta completa: 24 platos y 11 bebidas</a></p>
     </div>
   </section>
 
@@ -71,33 +50,34 @@ import { favoritos, info } from '../data/menu';
   <section class="split on-dark">
     <img class="split-img" src="/images/interior.jpg" alt="La sala de Ker: ladrillo, madera y luz cálida" loading="lazy" />
     <div class="split-text stack" style="--gap:28px">
-      <p class="eyebrow">La casa</p>
       <h2 class="title t-l">Ladrillo, acero<br />y bistró</h2>
-      <p class="lead">El ladrillo y el acero de la vieja Fundidora, el encanto de un bistró parisino. Mesas de madera, luz cálida y las planchas a la vista desde la sala.</p>
-      <div><a href="/historia" class="btn btn-outline-light">Nuestra historia</a></div>
+      <p class="lead">Un antiguo taller de la Col. Obrera, con el ladrillo y el acero de la época de la Fundidora. Treinta y cinco lugares, una terraza con sombra y las planchas a la vista desde la sala.</p>
+      <p><a href="/historia" class="text-link">Cómo empezó Ker</a></p>
     </div>
   </section>
 
   <!-- MENU DEL DIA -->
-  <section class="section bg-cream">
-    <div class="mdd center stack" style="--gap:22px">
-      <Ornament />
-      <p class="eyebrow">Martes a viernes · 12:00 – 16:00</p>
-      <h2 class="title t-l">Menú del día</h2>
+  <section class="mdd">
+    <div class="container mdd-grid">
+      <div>
+        <h2 class="title t-m">Menú del día</h2>
+        <p class="muted">Martes a viernes, de 12:00 a 16:00</p>
+      </div>
+      <ol class="mdd-list">
+        <li>Una galette clásica a elegir</li>
+        <li>Crepa de mantequilla y azúcar</li>
+        <li>Agua fresca del día</li>
+      </ol>
       <p class="title mdd-price">$199</p>
-      <p class="lead">Galette clásica a elegir + crepa mantequilla-azúcar + agua fresca del día</p>
-      <div><a href="/carta#menus" class="btn btn-primary">Ver la carta</a></div>
     </div>
   </section>
 
   <!-- PARA LLEVAR -->
-  <section class="section bg-cream llevar">
+  <section class="section bg-cream">
     <div class="container llevar-grid">
       <div class="stack" style="--gap:24px">
-        <p class="eyebrow">Para llevar</p>
-        <h2 class="title t-l">Crepas<br />al paso</h2>
-        <p class="lead">¿Vas al parque o a un concierto? Pide tu crepa en cono y tu café en vaso. Lista en cinco minutos.</p>
-        <div><a href="/carta" class="btn btn-secondary">Ver la carta</a></div>
+        <h2 class="title t-l">Para llevar</h2>
+        <p class="lead">Crepas en cono y café en vaso, listos en cinco minutos. Útil antes de un concierto en la Arena o una vuelta por el parque.</p>
       </div>
       <img src="/images/marca/packaging.jpg" alt="Cono de crepa y bolsa Ker para llevar" loading="lazy" />
       <img src="/images/marca/cups.jpg" alt="Vasos de café Ker" loading="lazy" />
@@ -108,14 +88,13 @@ import { favoritos, info } from '../data/menu';
   <section class="section bg-blush">
     <div class="container visit">
       <div class="stack" style="--gap:28px">
-        <p class="eyebrow">Visítanos</p>
         <h2 class="title t-l">A dos pasos<br />de Fundidora</h2>
         <div>
           {[
             ['Dirección', info.address],
             ['Metro', info.metro],
             ['Horario', 'Mar – Vie 12:00 – 22:00 · Sáb – Dom 9:00 – 23:00'],
-            ['Días de concierto', 'Abrimos antes y después del evento'],
+            ['Días de concierto', 'Abrimos antes y cerramos después del evento'],
           ].map(([k, v]) => (
             <div class="detail-row visit-row"><span class="caps visit-k">{k}</span><span>{v}</span></div>
           ))}
@@ -125,22 +104,12 @@ import { favoritos, info } from '../data/menu';
           <a href={info.mapsUrl} class="btn btn-secondary" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </div>
-      <a class="map" href={info.mapsUrl} target="_blank" rel="noopener" aria-label="Abrir en Google Maps">
-        <svg viewBox="0 0 560 560" role="img" aria-label="Mapa: Ker junto al Parque Fundidora">
-          <rect width="560" height="560" fill="#F2E8D5" />
-          <g fill="#4A0B13" opacity=".1">
-            <rect y="300" width="560" height="14" /><rect y="140" width="560" height="8" />
-            <rect x="220" width="10" height="560" /><rect x="420" width="8" height="560" />
-            <rect x="-40" y="470" width="700" height="8" transform="rotate(8 280 474)" />
-          </g>
-          <rect x="300" y="60" width="200" height="150" rx="8" fill="#C8A46B" opacity=".35" />
-          <text x="400" y="140" text-anchor="middle" font-family="Syne" font-weight="600" font-size="10" letter-spacing="1.6" fill="#4A0B13">PARQUE FUNDIDORA</text>
-          <text x="24" y="335" font-family="Syne" font-weight="600" font-size="10" letter-spacing="1.6" fill="#4A0B13">AV. MADERO</text>
-          <text x="150" y="270" font-family="Yellowtail" font-size="40" fill="#4A0B13">Ker</text>
-          <circle class="pin-pulse" cx="210" cy="298" r="12" fill="#4A0B13" />
-          <circle cx="210" cy="298" r="12" fill="#4A0B13" stroke="#F2E8D5" stroke-width="4" />
-        </svg>
-      </a>
+      <iframe
+        class="map"
+        title="Mapa: Parque Fundidora y Col. Obrera, Monterrey"
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-100.2950%2C25.6700%2C-100.2700%2C25.6860&layer=mapnik&marker=25.6785%2C-100.2865"
+      ></iframe>
     </div>
   </section>
 </Base>
@@ -153,63 +122,62 @@ import { favoritos, info } from '../data/menu';
   .hero-text { position: relative; padding: 96px var(--pad-x); max-width: 980px; }
   .hero-lead { max-width: 480px; }
   .hero-seal { position: absolute; right: var(--pad-x); bottom: 64px; width: 176px; height: 176px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; transform: rotate(-8deg); }
-  .scroll { animation: nudge 2.2s ease-in-out infinite; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .3em; opacity: .7; }
 
-  /* intro */
-  .intro-title { font-size: clamp(28px, 3vw, 44px); letter-spacing: .04em; color: var(--burgundy); }
-  .intro-lead { max-width: 620px; margin-left: auto; margin-right: auto; }
-  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 72px; }
-  .pillar { border-top: 1px solid rgba(74,11,19,.25); padding-top: 28px; display: grid; gap: 14px; }
-  .pillar-n { font-size: 28px; color: var(--wine); }
-  .pillar-t { font-size: 14px; color: var(--burgundy); }
+  /* dos masas */
+  .masas { display: grid; grid-template-columns: 1.1fr 1fr; gap: 96px; align-items: start; }
+  .masas-title { max-width: 620px; }
+  .masas-text { display: grid; gap: 20px; }
 
   /* favoritos */
   .fav-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
-  .fav-lead { max-width: 520px; }
-  .fav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
-  .promises { list-style: none; padding: 0; margin: 56px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 48px; }
-  .promises li { display: flex; align-items: center; gap: 10px; color: var(--burgundy); }
-  .promises .script { font-size: 20px; color: var(--wine); }
-  .promises .caps { font-size: 11px; letter-spacing: .16em; }
+  .fav-lead { max-width: 440px; }
+  .fav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+  .fav-more { margin-top: 40px; }
+  .fav-more a, .text-link {
+    font-family: var(--font-title); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-decoration: none;
+    color: var(--burgundy); border-bottom: 1px solid currentColor; padding-bottom: 4px;
+  }
+  .on-dark .text-link { color: var(--cream); }
+  .fav-more a:hover, .text-link:hover { color: var(--wine); }
+  .on-dark .text-link:hover { color: var(--gold); }
 
   /* split */
-  .split { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--burgundy); color: var(--cream); min-height: 760px; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--burgundy); color: var(--cream); min-height: 720px; }
   .split-img { width: 100%; height: 100%; object-fit: cover; }
   .split-text { padding: 96px; align-self: center; max-width: 620px; }
 
   /* menu del dia */
-  .mdd { max-width: 880px; margin: 0 auto; border: 1px solid rgba(74,11,19,.4); padding: 72px clamp(24px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; }
-  .mdd-price { font-size: 56px; }
-  .mdd .lead { max-width: 520px; }
+  .mdd { background: var(--cream); padding: 56px var(--pad-x); border-bottom: 1px solid rgba(74,11,19,.2); }
+  .mdd-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 48px; align-items: center; }
+  .mdd-list { margin: 0; padding: 0 0 0 20px; display: grid; gap: 6px; font-size: 17px; }
+  .mdd-list li::marker { font-family: var(--font-title); color: var(--wine); }
+  .mdd-price { font-size: clamp(48px, 5vw, 72px); }
 
   /* llevar */
-  .llevar { padding-top: 0; }
-  .llevar-grid { display: grid; grid-template-columns: 1fr 400px 400px; gap: 40px; align-items: center; }
+  .llevar-grid { display: grid; grid-template-columns: 1fr 380px 380px; gap: 40px; align-items: end; }
   .llevar-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .llevar-grid img:last-child { margin-bottom: 64px; }
 
   /* visit */
   .visit { display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: center; }
   .visit-row { justify-content: flex-start; }
   .visit-k { flex: 0 0 170px; font-size: 11px; letter-spacing: .16em; color: var(--burgundy); padding-top: 3px; }
-  .map { display: block; border: 1px solid rgba(74,11,19,.25); overflow: hidden; }
-  @keyframes pulse { 0% { r: 12; opacity: .5; } 100% { r: 34; opacity: 0; } }
-  .pin-pulse { animation: pulse 2s ease-out infinite; }
-  .promises li { transition: transform .3s var(--ease); }
-  .promises li:hover { transform: translateY(-2px); }
-  .map svg { display: block; width: 100%; height: auto; }
+  .map { width: 100%; aspect-ratio: 1; border: 1px solid rgba(74,11,19,.25); filter: grayscale(1) sepia(.35) contrast(.95); }
 
   @media (max-width: 1200px) {
     .fav-grid { grid-template-columns: repeat(2, 1fr); }
     .llevar-grid { grid-template-columns: 1fr 1fr; }
     .llevar-grid > div { grid-column: 1 / -1; }
+    .llevar-grid img:last-child { margin-bottom: 0; }
     .visit { grid-template-columns: 1fr; }
   }
   @media (max-width: 900px) {
-    .pillars { grid-template-columns: 1fr; gap: 32px; }
+    .masas { grid-template-columns: 1fr; gap: 28px; }
     .split { grid-template-columns: 1fr; min-height: 0; }
     .split-img { aspect-ratio: 4 / 3; }
     .split-text { padding: 64px var(--pad-x); }
     .hero-overlay { background: linear-gradient(180deg, rgba(74,11,19,.6), rgba(74,11,19,.92)); }
+    .mdd-grid { grid-template-columns: 1fr; gap: 20px; }
   }
   @media (max-width: 560px) {
     .fav-grid { grid-template-columns: 1fr; }
