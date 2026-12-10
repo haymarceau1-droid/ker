@@ -5,7 +5,7 @@ import Ornament from '../components/Ornament.astro';
 import { categories } from '../data/menu';
 ---
 <Base title="La carta · Ker Crêperie" description="Galettes de trigo sarraceno, galettes norteñas, crepas dulces, desayunos y bebidas. Precios en pesos mexicanos.">
-  <section class="hero on-dark center">
+  <section class="hero on-dark center hero-anim">
     <p class="eyebrow">Galettes · Crêpes · Sidra</p>
     <h1 class="title hero-title">La carta</h1>
     <p class="lead hero-lead">Galettes 100 % trigo sarraceno, crepas de trigo y sidra servida en tazón. Todo se prepara al momento sobre la plancha.</p>
@@ -44,6 +44,18 @@ import { categories } from '../data/menu';
   </section>
 </Base>
 
+<script>
+  const chips = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>('.chip')).map((c) => [c.hash.slice(1), c]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      chips.forEach((c) => c.classList.remove('active'));
+      const c = chips.get(e.target.id); c?.classList.add('active');
+      c?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.cat').forEach((s) => spy.observe(s));
+</script>
+
 <style>
   .hero { background: var(--burgundy); color: var(--cream); padding: 96px var(--pad-x); display: flex; flex-direction: column; align-items: center; gap: 24px; }
   .hero-title { font-size: clamp(64px, 9vw, 128px); }
@@ -58,7 +70,9 @@ import { categories } from '../data/menu';
     font-family: var(--font-title); font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
     color: var(--burgundy); text-decoration: none; white-space: nowrap;
   }
-  .chip:hover { background: var(--burgundy); color: var(--cream); }
+  .chip { transition: background .3s, color .3s, transform .3s var(--ease); }
+  .chip:hover, .chip.active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
+  .chip:active { transform: scale(.95); }
   .cat { scroll-margin-top: 180px; }
   .cat-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
   .note { max-width: 380px; font-size: 15px; opacity: .75; }

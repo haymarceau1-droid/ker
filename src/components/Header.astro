@@ -26,6 +26,9 @@ const links = [
 <script>
   const b = document.querySelector<HTMLButtonElement>('.burger');
   const m = document.getElementById('mobile-menu');
+  const h = document.querySelector('.header');
+  const onScroll = () => h?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
   b?.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') === 'true';
     b.setAttribute('aria-expanded', String(!open));
@@ -44,9 +47,14 @@ const links = [
   .link {
     font-family: var(--font-title); font-weight: 600; font-size: 12px; letter-spacing: .16em;
     text-transform: uppercase; color: var(--burgundy); text-decoration: none; padding: 6px 0;
-    border-bottom: 1px solid transparent;
+    position: relative;
   }
-  .link:hover, .link.active { border-color: var(--burgundy); }
+  .link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--burgundy); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .link:hover::after, .link.active::after { transform: scaleX(1); }
+  .header { transition: box-shadow .3s; }
+  .header.scrolled { box-shadow: 0 10px 30px -18px rgba(74, 11, 19, .5); }
+  .brand { transition: transform .3s var(--ease); }
+  .brand:hover { transform: rotate(-4deg) scale(1.04); }
   .brand { text-decoration: none; justify-self: center; }
   .actions { display: flex; gap: 28px; align-items: center; justify-content: flex-end; }
   .lang { font-family: var(--font-title); font-weight: 500; font-size: 11px; letter-spacing: .16em; color: var(--burgundy); }

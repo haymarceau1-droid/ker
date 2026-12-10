@@ -107,3 +107,45 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 900px) {
   .hide-mobile { display: none !important; }
 }
+
+/* =========================================================
+   Micro-animations
+   ========================================================= */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); }
+
+/* Apparition au scroll (classe posée par le script de Base.astro) */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Séparateur : les traits se dessinent */
+.ornament .line { transform: scaleX(0); transition: transform .9s var(--ease) .15s; }
+.ornament .line:first-child { transform-origin: right; }
+.ornament .line:last-child { transform-origin: left; }
+.ornament.in .line, .in .ornament .line, .no-reveal .ornament .line { transform: scaleX(1); }
+
+/* Boutons */
+.btn { transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease), box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgba(74, 11, 19, .45); }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; }
+
+/* Entrées de hero */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes nudge { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+.hero-anim > * { opacity: 0; animation: fadeUp .9s var(--ease) forwards; }
+.hero-anim > *:nth-child(1) { animation-delay: .15s; }
+.hero-anim > *:nth-child(2) { animation-delay: .3s; }
+.hero-anim > *:nth-child(3) { animation-delay: .45s; }
+.hero-anim > *:nth-child(4) { animation-delay: .6s; }
+.hero-zoom { animation: kenburns 2.6s var(--ease) both; }
+
+/* Sceau : l'anneau de texte tourne lentement */
+.seal .seal-ring { transform-origin: 100px 100px; animation: spin 40s linear infinite; }
+.seal:hover .seal-ring { animation-duration: 8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .hero-anim > * { opacity: 1 !important; transform: none !important; }
+  .ornament .line { transform: none !important; }
+}

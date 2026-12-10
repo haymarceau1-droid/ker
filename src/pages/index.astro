@@ -8,9 +8,9 @@ import { favoritos, info } from '../data/menu';
 <Base title="Ker · Crêperie francesa en Monterrey">
   <!-- HERO -->
   <section class="hero on-dark">
-    <img class="hero-bg" src="/images/hero-galette.jpg" alt="" fetchpriority="high" />
+    <img class="hero-bg hero-zoom" src="/images/hero-galette.jpg" alt="" fetchpriority="high" />
     <div class="hero-overlay"></div>
-    <div class="hero-text stack" style="--gap:32px">
+    <div class="hero-text stack hero-anim" style="--gap:32px">
       <p class="eyebrow">Crêperie française · Monterrey</p>
       <h1 class="title t-xl">Una casa francesa<br />en Monterrey</h1>
       <p class="lead hero-lead">Galettes de trigo sarraceno, crepas y sidra, hechas al momento sobre la plancha. A cinco minutos del Parque Fundidora.</p>
@@ -137,6 +137,7 @@ import { favoritos, info } from '../data/menu';
           <text x="400" y="140" text-anchor="middle" font-family="Syne" font-weight="600" font-size="10" letter-spacing="1.6" fill="#4A0B13">PARQUE FUNDIDORA</text>
           <text x="24" y="335" font-family="Syne" font-weight="600" font-size="10" letter-spacing="1.6" fill="#4A0B13">AV. MADERO</text>
           <text x="150" y="270" font-family="Yellowtail" font-size="40" fill="#4A0B13">Ker</text>
+          <circle class="pin-pulse" cx="210" cy="298" r="12" fill="#4A0B13" />
           <circle cx="210" cy="298" r="12" fill="#4A0B13" stroke="#F2E8D5" stroke-width="4" />
         </svg>
       </a>
@@ -152,7 +153,7 @@ import { favoritos, info } from '../data/menu';
   .hero-text { position: relative; padding: 96px var(--pad-x); max-width: 980px; }
   .hero-lead { max-width: 480px; }
   .hero-seal { position: absolute; right: var(--pad-x); bottom: 64px; width: 176px; height: 176px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; transform: rotate(-8deg); }
-  .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .3em; opacity: .7; }
+  .scroll { animation: nudge 2.2s ease-in-out infinite; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .3em; opacity: .7; }
 
   /* intro */
   .intro-title { font-size: clamp(28px, 3vw, 44px); letter-spacing: .04em; color: var(--burgundy); }
@@ -190,7 +191,11 @@ import { favoritos, info } from '../data/menu';
   .visit { display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: center; }
   .visit-row { justify-content: flex-start; }
   .visit-k { flex: 0 0 170px; font-size: 11px; letter-spacing: .16em; color: var(--burgundy); padding-top: 3px; }
-  .map { display: block; border: 1px solid rgba(74,11,19,.25); }
+  .map { display: block; border: 1px solid rgba(74,11,19,.25); overflow: hidden; }
+  @keyframes pulse { 0% { r: 12; opacity: .5; } 100% { r: 34; opacity: 0; } }
+  .pin-pulse { animation: pulse 2s ease-out infinite; }
+  .promises li { transition: transform .3s var(--ease); }
+  .promises li:hover { transform: translateY(-2px); }
   .map svg { display: block; width: 100%; height: auto; }
 
   @media (max-width: 1200px) {

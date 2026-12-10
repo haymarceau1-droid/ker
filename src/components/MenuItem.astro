@@ -20,6 +20,11 @@ const { dish, dark = false } = Astro.props;
     border-bottom: 1px dotted rgba(74, 11, 19, .35);
   }
   .item.dark { border-color: rgba(242, 232, 213, .3); color: var(--cream); }
+  .item { transition: padding .3s var(--ease); }
+  .thumb { transition: transform .4s var(--ease); }
+  .item:hover .thumb { transform: scale(1.06) rotate(-2deg); }
+  .price { transition: transform .3s var(--ease); }
+  .item:hover .price { transform: translateX(-4px); }
   .thumb { width: 96px; height: 96px; object-fit: cover; border-radius: 4px; flex: none; background: var(--blush); }
   .content { flex: 1; min-width: 0; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }

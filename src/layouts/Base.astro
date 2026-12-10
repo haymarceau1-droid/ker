@@ -22,5 +22,24 @@ const { title, description = 'Ker, crêperie francesa en Monterrey: galettes de 
     <Header />
     <main><slot /></main>
     <Footer />
+    <script>
+      const targets = document.querySelectorAll<HTMLElement>(
+        'main .section .container > *, main .pillar, main .card, main .item, main .split-text > *, main .mdd > *, main .qa, main .value, main .visit-row, main .block, main .form, main .events > *, main .llevar-grid > *, main .cta > *, main .notes > *, main .quote > *, main .story > *, footer .cols > *'
+      );
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        document.documentElement.classList.add('no-reveal');
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        targets.forEach((el) => {
+          if (el.closest('.hero-anim')) return;
+          const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
+          el.style.setProperty('--i', String(Math.min(sibs.indexOf(el), 6)));
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+      }
+    </script>
   </body>
 </html>
