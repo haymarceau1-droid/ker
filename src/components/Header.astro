@@ -24,15 +24,18 @@ const links = [
 </div>
 
 <script>
-  const b = document.querySelector<HTMLButtonElement>('.burger');
-  const m = document.getElementById('mobile-menu');
-  const h = document.querySelector('.header');
-  const onScroll = () => h?.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  b?.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') === 'true';
-    b.setAttribute('aria-expanded', String(!open));
-    if (m) m.hidden = open;
+  const onScroll = () => document.querySelector('.header')?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('astro:page-load', () => {
+    onScroll();
+    const b = document.querySelector<HTMLButtonElement>('.burger');
+    const m = document.getElementById('mobile-menu');
+    b?.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      b.classList.toggle('open', !open);
+      if (m) m.hidden = open;
+    });
   });
 </script>
 
@@ -51,15 +54,20 @@ const links = [
   }
   .link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--burgundy); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
   .link:hover::after, .link.active::after { transform: scaleX(1); }
-  .header { transition: box-shadow .3s; }
-  .header.scrolled { box-shadow: 0 10px 30px -18px rgba(74, 11, 19, .5); }
+  .header { transition: border-color .3s, height .3s; }
+  .header.scrolled { border-bottom-color: rgba(74, 11, 19, .4); }
   .brand { transition: transform .3s var(--ease); }
   .brand:hover { transform: rotate(-4deg) scale(1.04); }
   .brand { text-decoration: none; justify-self: center; }
   .actions { display: flex; gap: 28px; align-items: center; justify-content: flex-end; }
   .lang { font-family: var(--font-title); font-weight: 500; font-size: 11px; letter-spacing: .16em; color: var(--burgundy); }
   .burger { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; }
-  .burger span { display: block; height: 1.5px; background: var(--burgundy); margin: 7px 6px; }
+  .burger span { display: block; height: 1.5px; background: var(--burgundy); margin: 7px 6px; transition: transform .35s var(--ease); }
+  .burger.open span:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .burger.open span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  @keyframes menuIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .mobile-menu:not([hidden]) > * { animation: menuIn .4s var(--ease) both; }
+  .mobile-menu > *:nth-child(2) { animation-delay: .05s; } .mobile-menu > *:nth-child(3) { animation-delay: .1s; } .mobile-menu > *:nth-child(4) { animation-delay: .15s; }
   .mobile-menu {
     position: sticky; top: 76px; z-index: 49; background: var(--cream);
     display: flex; flex-direction: column; gap: 20px; padding: 24px var(--pad-x) 32px;

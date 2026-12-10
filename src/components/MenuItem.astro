@@ -20,7 +20,10 @@ const { dish, dark = false } = Astro.props;
     border-bottom: 1px dotted rgba(74, 11, 19, .35);
   }
   .item.dark { border-color: rgba(242, 232, 213, .3); color: var(--cream); }
-  .item { transition: padding .3s var(--ease); }
+  .item { position: relative; }
+  .item::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: currentColor; color: var(--burgundy); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+  .item.dark::after { color: var(--cream); }
+  .item:hover::after { transform: scaleX(1); }
   .thumb { transition: transform .4s var(--ease); }
   .item:hover .thumb { transform: scale(1.06) rotate(-2deg); }
   .price { transition: transform .3s var(--ease); }

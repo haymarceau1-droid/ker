@@ -81,12 +81,14 @@ const faq = [
 </Base>
 
 <script>
+  document.addEventListener('astro:page-load', () => {
   const form = document.getElementById('reserva-form') as HTMLFormElement | null;
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(form);
     const msg = `Hola Ker, quiero reservar una mesa:\n• Nombre: ${d.get('nombre')}\n• Tel: ${d.get('tel')}\n• Fecha: ${d.get('fecha')} a las ${d.get('hora')}\n• Personas: ${d.get('personas')}` + (d.get('comentarios') ? `\n• Comentarios: ${d.get('comentarios')}` : '');
     window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
   });
 </script>
 
@@ -125,8 +127,9 @@ const faq = [
   .qa summary:hover { color: var(--wine); }
   @keyframes qaIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   .qa[open] p { animation: qaIn .4s var(--ease); }
-  .form input, .form textarea { transition: border-color .25s, box-shadow .25s; }
-  .form input:focus, .form textarea:focus { box-shadow: 0 0 0 4px rgba(74,11,19,.08); }
+  .form input, .form textarea { transition: border-color .25s, background .25s; }
+  .form input:hover, .form textarea:hover { border-color: rgba(74,11,19,.6); }
+  .form input:focus, .form textarea:focus { border-color: var(--burgundy); background: #fffdf8; }
   .qa p { margin-top: 12px; max-width: 820px; }
   @media (max-width: 1200px) {
     .main { grid-template-columns: 1fr; }

@@ -45,6 +45,7 @@ import { categories } from '../data/menu';
 </Base>
 
 <script>
+  document.addEventListener('astro:page-load', () => {
   const chips = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>('.chip')).map((c) => [c.hash.slice(1), c]));
   const spy = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) {
@@ -54,6 +55,7 @@ import { categories } from '../data/menu';
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('.cat').forEach((s) => spy.observe(s));
+  });
 </script>
 
 <style>
