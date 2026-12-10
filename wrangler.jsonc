@@ -2,6 +2,10 @@
   // Doit correspondre au nom du Worker dans le dashboard Cloudflare
   "name": "ker",
   "compatibility_date": "2026-12-10",
+  // Compile le site Astro avant chaque déploiement (génère ./dist)
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
