@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { info } from '../data/menu';
+---
+<footer class="footer">
+  <div class="cols">
+    <div class="brand">
+      <Logo tone="cream" size="md" />
+      <p class="muted">Casa francesa en Monterrey.<br />Galettes, crepas y sidra.</p>
+    </div>
+    <div>
+      <p class="h">Dirección</p>
+      <p>Av. Francisco I. Madero</p><p>Col. Obrera, Monterrey, N.L.</p><p>A 5 min del Parque Fundidora</p>
+    </div>
+    <div>
+      <p class="h">Horario</p>
+      <p>Mar – Vie · 12:00 – 22:00</p><p>Sáb – Dom · 9:00 – 23:00</p><p>Lunes cerrado</p>
+    </div>
+    <div>
+      <p class="h">Síguenos</p>
+      <p><a href="https://instagram.com/ker.mty" rel="noopener">Instagram · {info.instagram}</a></p>
+      <p><a href="#" rel="noopener">Facebook · Ker Crêperie</a></p>
+      <p><a href={`mailto:${info.email}`}>{info.email}</a></p>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2027 Ker Crêperie · À bientôt, hasta pronto</span>
+    <a href="https://oswaldsolutions.fr" target="_blank" rel="noopener">Site designé et réalisé par Oswald Solutions</a>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--burgundy); color: var(--cream); padding: 80px var(--pad-x) 32px; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; }
+  .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .h { font-family: var(--font-title); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .cols p { font-size: 15px; line-height: 1.75; }
+  .cols a { text-decoration: none; }
+  .cols a:hover { text-decoration: underline; }
+  .bottom {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(242, 232, 213, .2);
+    font-size: 13px; opacity: .6;
+  }
+  .bottom a { text-decoration: none; }
+  .bottom a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+</style>

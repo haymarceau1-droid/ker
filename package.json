@@ -1,0 +1,17 @@
+{
+  "name": "ker",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@fontsource/syne": "^5.0.0",
+    "@fontsource/dm-sans": "^5.0.0",
+    "@fontsource/yellowtail": "^5.0.0"
+  }
+}

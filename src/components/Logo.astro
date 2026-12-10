@@ -1,0 +1,19 @@
+---
+interface Props { tone?: 'burgundy' | 'cream'; size?: 'sm' | 'md' | 'lg'; }
+const { tone = 'burgundy', size = 'md' } = Astro.props;
+---
+<span class={`logo logo-${size} tone-${tone}`} aria-label="Ker Crêperie">
+  <span class="script" aria-hidden="true">Ker</span>
+  <span class="base" aria-hidden="true">Crêperie</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; text-decoration: none; }
+  .tone-burgundy { color: var(--burgundy); }
+  .tone-cream { color: var(--cream); }
+  .script { font-family: var(--font-script); }
+  .base { font-family: var(--font-title); font-weight: 600; text-transform: uppercase; letter-spacing: 0.32em; margin-right: -0.32em; }
+  .logo-sm .script { font-size: 40px; } .logo-sm .base { font-size: 8px; margin-top: 2px; }
+  .logo-md .script { font-size: 56px; } .logo-md .base { font-size: 11px; margin-top: 2px; }
+  .logo-lg .script { font-size: 88px; } .logo-lg .base { font-size: 15px; margin-top: 4px; }
+</style>

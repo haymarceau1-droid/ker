@@ -1,0 +1,13 @@
+---
+interface Props { tone?: 'burgundy' | 'cream'; }
+const { tone = 'burgundy' } = Astro.props;
+---
+<div class={`ornament ${tone}`} aria-hidden="true">
+  <span class="line"></span><span class="k">K</span><span class="line"></span>
+</div>
+<style>
+  .ornament { display: inline-flex; align-items: center; gap: 16px; color: var(--burgundy); }
+  .ornament.cream { color: var(--cream); }
+  .line { width: 64px; height: 1px; background: currentColor; opacity: .5; }
+  .k { font-family: var(--font-script); font-size: 28px; line-height: 1; }
+</style>

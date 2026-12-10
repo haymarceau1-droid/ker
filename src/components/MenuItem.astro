@@ -1,0 +1,34 @@
+---
+import { money, type Dish } from '../data/menu';
+interface Props { dish: Dish; dark?: boolean; }
+const { dish, dark = false } = Astro.props;
+---
+<article class:list={['item', { dark }]}>
+  {dish.img && <img class="thumb" src={dish.img} alt={dish.name} width="96" height="96" loading="lazy" decoding="async" />}
+  <div class="content">
+    <div class="row">
+      <h3 class="name">{dish.name}</h3>
+      <span class="price">{money(dish.price)}</span>
+    </div>
+    <p class="desc">{dish.desc}</p>
+  </div>
+</article>
+
+<style>
+  .item {
+    display: flex; gap: 22px; align-items: center; padding: 20px 0;
+    border-bottom: 1px dotted rgba(74, 11, 19, .35);
+  }
+  .item.dark { border-color: rgba(242, 232, 213, .3); color: var(--cream); }
+  .thumb { width: 96px; height: 96px; object-fit: cover; border-radius: 4px; flex: none; background: var(--blush); }
+  .content { flex: 1; min-width: 0; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .name {
+    font-family: var(--font-title); font-weight: 600; font-size: 15px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--burgundy);
+  }
+  .price { font-family: var(--font-title); font-weight: 500; font-size: 16px; color: var(--burgundy); }
+  .dark .name, .dark .price { color: var(--cream); }
+  .desc { margin-top: 8px; font-size: 15px; line-height: 1.5; opacity: .72; }
+  @media (max-width: 520px) { .thumb { width: 72px; height: 72px; } .item { gap: 16px; } }
+</style>

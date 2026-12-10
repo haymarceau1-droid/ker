@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+import Ornament from '../components/Ornament.astro';
+---
+<Base title="Nuestra historia · Ker Crêperie" description="Marceau llegó de Francia, Ana es regiomontana: Ker es su crêperie francesa con alma regia, junto al Parque Fundidora.">
+  <section class="hero on-dark">
+    <img src="/images/interior.jpg" alt="" class="hero-bg" />
+    <div class="hero-overlay"></div>
+    <div class="hero-text center stack" style="--gap:24px">
+      <p class="eyebrow">Nuestra historia</p>
+      <h1 class="title t-xl">De Francia<br />a Nuevo León</h1>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="container story">
+      <div class="stack" style="--gap:20px">
+        <p class="eyebrow">Marceau &amp; Ana</p>
+        <h2 class="title t-l">Una crêperie francesa, con alma regia</h2>
+      </div>
+      <div class="stack lead" style="--gap:24px">
+        <p>Marceau llegó de Francia con las recetas de las crêperies de su país. Ana, regiomontana, conoce cada rincón de la ciudad y sus sabores. Juntos abrieron Ker a dos pasos del Parque Fundidora.</p>
+        <p>Aquí la galette de trigo sarraceno se encuentra con el machacado, y la crepa de mantequilla salada con la cajeta y las glorias de Linares. Dos cocinas, una misma mesa.</p>
+        <p>Todo se hace al momento: la masa reposa una noche, la mantequilla es salada y el caramelo, casero.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-burgundy on-dark quote center">
+    <Seal id="quote-seal" tone="cream" size={160} />
+    <blockquote class="title">“Una crêpe se come caliente, recién salida de la plancha. Por eso la hacemos frente a ti.”</blockquote>
+    <p class="eyebrow">Marceau &amp; Ana · fundadores</p>
+  </section>
+
+  <section class="split bg-blush">
+    <img src="/images/marca/apron.jpg" alt="Mesero de Ker con delantal bordado y una galette" loading="lazy" />
+    <div class="split-text stack" style="--gap:36px">
+      <div class="stack" style="--gap:16px">
+        <p class="eyebrow">Lo que nos importa</p>
+        <h2 class="title t-l">Hecho en casa,<br />cada día</h2>
+      </div>
+      <div>
+        {[
+          ['Producto regio', 'Huevo de rancho, quesos del norte, cajeta y nuez de la región.'],
+          ['Receta francesa', 'Masa de sarraceno, mantequilla salada y caramelo casero, como en Francia.'],
+          ['Para todos', 'Galettes sin gluten, menú infantil y precios claros.'],
+        ].map(([k, v]) => (
+          <div class="value"><h3 class="caps">{k}</h3><p class="muted">{v}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream center cta">
+    <Ornament />
+    <h2 class="title t-xl">Te esperamos<br />en la mesa</h2>
+    <div class="btns" style="justify-content:center">
+      <a href="/visitanos#reservar" class="btn btn-primary">Reservar mesa</a>
+      <a href="/carta" class="btn btn-secondary">Ver la carta</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: 620px; display: grid; place-items: center; overflow: hidden; color: var(--cream); }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(74,11,19,.68); }
+  .hero-text { position: relative; padding: 0 var(--pad-x); }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; }
+  .story .lead { opacity: .85; padding-top: 44px; }
+  .quote { display: flex; flex-direction: column; align-items: center; gap: 36px; }
+  .quote blockquote { margin: 0; max-width: 960px; font-weight: 500; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.01em; line-height: 1.3; }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; min-height: 720px; }
+  .split img { width: 100%; height: 100%; object-fit: cover; }
+  .split-text { padding: 96px; align-self: center; }
+  .value { border-top: 1px solid rgba(74,11,19,.25); padding: 20px 0 8px; }
+  .value h3 { font-size: 13px; color: var(--burgundy); margin-bottom: 8px; }
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  @media (max-width: 900px) {
+    .hero { height: 480px; }
+    .story { grid-template-columns: 1fr; gap: 24px; }
+    .story .lead { padding-top: 0; }
+    .split { grid-template-columns: 1fr; min-height: 0; }
+    .split img { aspect-ratio: 4 / 5; height: auto; }
+    .split-text { padding: 64px var(--pad-x); }
+  }
+</style>

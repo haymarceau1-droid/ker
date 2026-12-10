@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import MenuItem from '../components/MenuItem.astro';
+import Ornament from '../components/Ornament.astro';
+import { categories } from '../data/menu';
+---
+<Base title="La carta · Ker Crêperie" description="Galettes de trigo sarraceno, galettes norteñas, crepas dulces, desayunos y bebidas. Precios en pesos mexicanos.">
+  <section class="hero on-dark center">
+    <p class="eyebrow">Galettes · Crêpes · Sidra</p>
+    <h1 class="title hero-title">La carta</h1>
+    <p class="lead hero-lead">Galettes 100 % trigo sarraceno, crepas de trigo y sidra servida en tazón. Todo se prepara al momento sobre la plancha.</p>
+  </section>
+
+  <nav class="chips" aria-label="Categorías">
+    {categories.map((c) => <a href={`#${c.id}`} class="chip">{c.title}</a>)}
+  </nav>
+
+  {categories.map((c) => (
+    <>
+      <section id={c.id} class:list={['section', 'cat', c.dark ? 'bg-burgundy on-dark' : c.tone === 'blush' ? 'bg-blush' : 'bg-cream']}>
+        <div class="container">
+          <div class="cat-head">
+            <div class="stack" style="--gap:10px">
+              <p class="eyebrow">{c.eyebrow}</p>
+              <h2 class="title t-l">{c.title}</h2>
+            </div>
+            {c.note && <p class="note">{c.note}</p>}
+          </div>
+          <div class="grid">
+            {c.items.map((d) => <MenuItem dish={d} dark={c.dark} />)}
+          </div>
+        </div>
+      </section>
+      {c.id === 'crepas-dulces' && (
+        <img class="band" src="/images/marca/napkins.jpg" alt="Servilletas bordadas Ker sobre la mesa" loading="lazy" />
+      )}
+    </>
+  ))}
+
+  <section class="section bg-cream center notes">
+    <Ornament />
+    <p class="muted">* Galettes preparadas en la misma plancha que las crepas de trigo: puede haber trazas de gluten.<br />Precios en pesos mexicanos, IVA incluido.</p>
+    <a href="/visitanos#reservar" class="btn btn-primary">Reservar mesa</a>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--burgundy); color: var(--cream); padding: 96px var(--pad-x); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .hero-title { font-size: clamp(64px, 9vw, 128px); }
+  .hero-lead { max-width: 560px; }
+  .chips {
+    position: sticky; top: 104px; z-index: 40;
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    padding: 20px var(--pad-x); background: var(--cream); border-bottom: 1px solid rgba(74,11,19,.15);
+  }
+  .chip {
+    padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(74,11,19,.4);
+    font-family: var(--font-title); font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--burgundy); text-decoration: none; white-space: nowrap;
+  }
+  .chip:hover { background: var(--burgundy); color: var(--cream); }
+  .cat { scroll-margin-top: 180px; }
+  .cat-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
+  .note { max-width: 380px; font-size: 15px; opacity: .75; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; }
+  .band { width: 100%; height: 420px; object-fit: cover; }
+  .notes { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 0; }
+  .notes p { max-width: 720px; font-size: 14px; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .chips { top: 76px; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
+    .cat { scroll-margin-top: 150px; }
+    .band { height: 260px; }
+  }
+</style>
