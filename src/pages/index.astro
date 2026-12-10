@@ -1,10 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import Seal from '../components/Seal.astro';
+import Logo from '../components/Logo.astro';
 import DishCard from '../components/DishCard.astro';
 import { favoritos, info } from '../data/menu';
 ---
 <Base title="Ker · Crêperie francesa en Monterrey">
+  <div class="curtain" aria-hidden="true">
+    <div class="panel left"></div>
+    <div class="panel right"></div>
+    <div class="curtain-logo"><Logo tone="cream" size="lg" /></div>
+  </div>
+  <script is:inline>
+    (function () {
+      var c = document.querySelector('.curtain');
+      if (!c) return;
+      try {
+        if (sessionStorage.getItem('ker-curtain') || matchMedia('(prefers-reduced-motion: reduce)').matches) { c.remove(); return; }
+        sessionStorage.setItem('ker-curtain', '1');
+      } catch (e) {}
+      document.documentElement.classList.add('curtain-play', 'curtain-lock');
+      c.classList.add('play');
+      setTimeout(function () { c.remove(); document.documentElement.classList.remove('curtain-lock'); }, 2400);
+    })();
+  </script>
   <!-- HERO -->
   <section class="hero on-dark">
     <img class="hero-bg hero-zoom" src="/images/hero-galette.jpg" alt="" fetchpriority="high" />
