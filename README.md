@@ -28,9 +28,9 @@ Déploiement : importer le repo sur Vercel ou Netlify (preset Astro, aucune conf
 - **Logo, sceau, séparateur** : `src/components/Logo.astro`, `Seal.astro`, `Ornament.astro` (en code, pas en image)
 - **Numéro WhatsApp** : `info.whatsapp` dans `src/data/menu.ts` (actuellement factice)
 
-## Photos à remplacer
+## Photos
 
-Les fichiers dans `public/images/` sont **provisoires** (fonds unis). Les vraies photos sont dans le fichier Figma : il suffit de les exporter avec ces noms exacts.
+Les photos de `public/images/` viennent du fichier Figma (générées avec Figma AI). Pour en changer une, remplace le fichier en gardant le même nom.
 
 - `public/images/hero-galette.jpg` — photo du hero (galette sur la plancha), ~2000 px de large
 - `public/images/interior.jpg` — la salle
