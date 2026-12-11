@@ -1,4 +1,4 @@
-export type Dish = { name: string; price: number; desc: string; img?: string };
+export type Dish = { name: string; price: number; desc: string; img?: string; slug?: string };
 export type Category = {
   id: string;
   title: string;
@@ -11,7 +11,7 @@ export type Category = {
 
 const p = (slug: string) => `/images/platos/${slug}.jpg`;
 
-export const categories: Category[] = [
+const raw: Category[] = [
   {
     id: 'galettes-clasicas',
     title: 'Galettes clásicas',
@@ -100,11 +100,19 @@ export const categories: Category[] = [
   },
 ];
 
+// Chaque plat reçoit un slug (= nom du fichier image) pour sa page produit.
+export const categories: Category[] = raw.map((c) => ({
+  ...c,
+  items: c.items.map((d) => ({ ...d, slug: d.img!.split('/').pop()!.replace('.jpg', '') })),
+}));
+
+export const dishHref = (slug: string) => `/carta/${slug}`;
+
 export const favoritos = [
-  { name: 'La Complète', price: 145, desc: 'Jamón, emmental y huevo estrellado sobre galette de sarraceno.', img: p('complete'), href: '/carta#galettes-clasicas' },
-  { name: 'La Regia', price: 159, desc: 'Machacado con huevo, pico de gallo y queso asadero.', img: p('regia'), tag: 'La favorita de Ana', href: '/carta#galettes-nortenas' },
-  { name: 'Caramel beurre salé', price: 105, desc: 'Caramelo casero de mantequilla salada. La más pedida después de las 18:00.', img: p('caramel'), href: '/carta#crepas-dulces' },
-  { name: 'La Normande', price: 139, desc: 'Manzana caramelizada, caramelo salado y helado de vainilla.', img: p('normande'), href: '/carta#crepas-dulces' },
+  { name: 'La Complète', price: 145, desc: 'Jamón, emmental y huevo estrellado sobre galette de sarraceno.', img: p('complete'), href: '/carta/complete' },
+  { name: 'La Regia', price: 159, desc: 'Machacado con huevo, pico de gallo y queso asadero.', img: p('regia'), tag: 'La favorita de Ana', href: '/carta/regia' },
+  { name: 'Caramel beurre salé', price: 105, desc: 'Caramelo casero de mantequilla salada. La más pedida después de las 18:00.', img: p('caramel'), href: '/carta/caramel' },
+  { name: 'La Normande', price: 139, desc: 'Manzana caramelizada, caramelo salado y helado de vainilla.', img: p('normande'), href: '/carta/normande' },
 ];
 
 export const info = {

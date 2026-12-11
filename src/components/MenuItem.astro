@@ -1,9 +1,9 @@
 ---
-import { money, type Dish } from '../data/menu';
+import { money, dishHref, type Dish } from '../data/menu';
 interface Props { dish: Dish; dark?: boolean; }
 const { dish, dark = false } = Astro.props;
 ---
-<article class:list={['item', { dark }]}>
+<a class:list={['item', { dark }]} href={dishHref(dish.slug!)}>
   {dish.img && <img class="thumb" src={dish.img} alt={dish.name} width="96" height="96" loading="lazy" decoding="async" />}
   <div class="content">
     <div class="row">
@@ -12,10 +12,11 @@ const { dish, dark = false } = Astro.props;
     </div>
     <p class="desc">{dish.desc}</p>
   </div>
-</article>
+</a>
 
 <style>
   .item {
+    text-decoration: none; color: inherit;
     display: flex; gap: 22px; align-items: center; padding: 20px 0;
     border-bottom: 1px dotted rgba(74, 11, 19, .35);
   }
