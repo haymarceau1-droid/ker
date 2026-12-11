@@ -72,7 +72,7 @@ const raw: Category[] = [
   {
     id: 'bebidas',
     title: 'Bebidas',
-    eyebrow: 'Café · sidra · aguas frescas',
+    eyebrow: 'Café · sodas · sidra · aguas frescas',
     tone: 'blush',
     items: [
       { name: 'Espresso / Americano', price: 45, desc: 'Café de Veracruz o de Chiapas', img: p('espresso') },
@@ -83,6 +83,10 @@ const raw: Category[] = [
       { name: 'Agua fresca del día', price: 45, desc: 'Jamaica, horchata o fruta de temporada', img: p('agua-fresca') },
       { name: 'Limonada con menta', price: 55, desc: 'Hecha en casa', img: p('limonada') },
       { name: 'Jugo de naranja', price: 55, desc: 'Recién exprimido', img: p('jugo-naranja') },
+      { name: 'Agua mineral con limón', price: 50, desc: 'Agua con gas bien fría, limón y hielo', img: p('agua-mineral') },
+      { name: 'Cola artesanal', price: 60, desc: 'Refresco de cola en botella de vidrio, con hielo y limón', img: p('cola-artesanal') },
+      { name: 'Soda de toronja', price: 65, desc: 'Toronja rosa, agua mineral y romero', img: p('soda-toronja') },
+      { name: 'Soda italiana de frutos rojos', price: 75, desc: 'Frambuesa, mora azul, menta y burbujas', img: p('soda-italiana') },
       { name: 'Bolée de cidre', price: 95, desc: 'Sidra artesanal, servida en tazón', img: p('bolee-cidre') },
       { name: 'Cerveza artesanal', price: 85, desc: 'Cervecería de Nuevo León', img: p('cerveza') },
       { name: 'Kir normand', price: 110, desc: 'Sidra y crema de cassis', img: p('kir-normand') },

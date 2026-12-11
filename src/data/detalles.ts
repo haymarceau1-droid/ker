@@ -166,6 +166,26 @@ export const detalles: Record<string, Detalle> = {
     ingredientes: ['Jamaica, horchata o fruta de temporada', 'Agua', 'Azúcar'],
     maridaje: 'poblana', veg: true,
   },
+  'agua-mineral': {
+    historia: 'Agua con gas bien fría, con una rodaja de limón: la compañera ligera de cualquier galette.',
+    ingredientes: ['Agua mineral con gas', 'Limón', 'Hielo'],
+    maridaje: 'complete', veg: true,
+  },
+  'cola-artesanal': {
+    historia: 'Una cola en botella de vidrio, servida con hielo y una rodaja de limón. Para los que no se resisten a un refresco con la galette.',
+    ingredientes: ['Refresco de cola', 'Limón', 'Hielo'],
+    maridaje: 'galette-saucisse', veg: true,
+  },
+  'soda-toronja': {
+    historia: 'Toronja rosa y agua mineral con una ramita de romero: una paloma sin alcohol, amarga y fresca.',
+    ingredientes: ['Toronja rosa', 'Agua mineral', 'Romero', 'Hielo'],
+    maridaje: 'chevre-miel', veg: true,
+  },
+  'soda-italiana': {
+    historia: 'Frutos rojos, menta y burbujas: la soda más colorida de la carta, ideal con una crepa dulce.',
+    ingredientes: ['Frambuesa', 'Mora azul', 'Menta', 'Agua mineral', 'Hielo'],
+    maridaje: 'fresas', veg: true,
+  },
   limonada: {
     historia: 'Limón exprimido, hielo y hojas de menta fresca, hecha en casa. Perfecta con una galette.',
     ingredientes: ['Limón', 'Menta fresca', 'Azúcar', 'Hielo'],
